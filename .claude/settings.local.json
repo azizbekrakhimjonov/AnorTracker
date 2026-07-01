@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($pio = \"$env:USERPROFILE\\\\.platformio\\\\penv\\\\Scripts\\\\pio.exe\"; if \\(-not \\(Test-Path $pio\\)\\) { $pio = \"pio\" }; & $pio run 2>&1 | Select-Object -Last 40)",
+      "PowerShell(Remove-Item -Recurse -Force .pio\\\\build\\\\esp32dev\\\\src; $pio = \"$env:USERPROFILE\\\\.platformio\\\\penv\\\\Scripts\\\\pio.exe\"; if \\(-not \\(Test-Path $pio\\)\\) { $pio = \"pio\" }; & $pio run 2>&1 | Select-String -Pattern \"warning|error|SUCCESS|FAILED\" | Select-Object -First 30)",
+      "PowerShell($pio = \"$env:USERPROFILE\\\\.platformio\\\\penv\\\\Scripts\\\\pio.exe\"; if \\(-not \\(Test-Path $pio\\)\\) { $pio = \"pio\" }; & $pio run 2>&1 | Select-String -Pattern \"warning|error|SUCCESS|FAILED\" | Select-Object -First 30)"
+    ]
+  }
+}
